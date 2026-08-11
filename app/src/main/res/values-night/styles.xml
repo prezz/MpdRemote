@@ -1,6 +1,8 @@
 <resources>
 
     <!-- Night keeps Material's adaptive text color: no android:textColor override on top of the base. -->
-    <style name="AppTheme" parent="AppBaseTheme" />
+    <style name="AppTheme" parent="AppBaseTheme">
+        <item name="android:windowLightStatusBar">false</item>
+    </style>>
 
 </resources>

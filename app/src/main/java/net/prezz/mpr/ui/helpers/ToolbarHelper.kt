@@ -1,11 +1,12 @@
 package net.prezz.mpr.ui.helpers
 
 import android.view.View
+import android.view.ViewGroup
+import android.widget.LinearLayout
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import androidx.core.app.NavUtils
 import androidx.core.view.ViewCompat
-import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import net.prezz.mpr.R
@@ -17,11 +18,9 @@ import net.prezz.mpr.R
  * manifest automatically, so it is enabled and handled explicitly here.
  */
 fun AppCompatActivity.setupToolbar(showUpButton: Boolean = false) {
+    val container = findViewById<LinearLayout>(R.id.toolbar_container)
     val toolbar = findViewById<Toolbar>(R.id.toolbar)
     setSupportActionBar(toolbar)
-
-    // The app bar is dark in both light and dark themes, so the status bar icons stay light.
-    WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = false
 
     if (showUpButton) {
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
@@ -30,7 +29,7 @@ fun AppCompatActivity.setupToolbar(showUpButton: Boolean = false) {
         }
     }
 
-    applyWindowInsets(toolbar)
+    applyWindowInsets(container)
 }
 
 /**
@@ -38,11 +37,11 @@ fun AppCompatActivity.setupToolbar(showUpButton: Boolean = false) {
  * behind the status bar (top inset applied as toolbar padding, which grows the bar) while the
  * screen body stays clear of the side and bottom system bars.
  */
-private fun AppCompatActivity.applyWindowInsets(toolbar: Toolbar) {
+private fun AppCompatActivity.applyWindowInsets(viewGroup: ViewGroup) {
     val content = findViewById<View>(android.R.id.content)
     ViewCompat.setOnApplyWindowInsetsListener(content) { _, insets ->
         val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-        toolbar.updatePadding(top = bars.top)
+        viewGroup.updatePadding(top = bars.top)
         content.updatePadding(left = bars.left, right = bars.right, bottom = bars.bottom)
         WindowInsetsCompat.CONSUMED
     }
