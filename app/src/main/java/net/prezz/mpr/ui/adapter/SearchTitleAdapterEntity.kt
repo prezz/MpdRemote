@@ -7,12 +7,12 @@ class SearchTitleAdapterEntity(entity: LibraryEntity) : LibraryAdapterEntity(ent
     override fun getSectionIndexText(): String {
         val sb = StringBuilder()
 
-        val title = getEntity().getTitle()
+        val title = getEntity().title
         if (title != null) {
             sb.append(title)
         }
 
-        val artist = getEntity().getArtist()
+        val artist = getEntity().artist
         if (artist != null) {
             sb.append(artist)
         }
@@ -21,11 +21,11 @@ class SearchTitleAdapterEntity(entity: LibraryEntity) : LibraryAdapterEntity(ent
     }
 
     override fun getText(): String {
-        return getEntity().getTitle()!!
+        return getEntity().title!!
     }
 
     override fun getSubText(): String {
-        val artist = getEntity().getArtist()
+        val artist = getEntity().artist
         return artist ?: ""
     }
 

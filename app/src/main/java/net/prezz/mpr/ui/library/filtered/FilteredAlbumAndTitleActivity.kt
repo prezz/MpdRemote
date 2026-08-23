@@ -68,7 +68,7 @@ class FilteredAlbumAndTitleActivity : FilteredActivity() {
 
             val intent = Intent(this, FilteredTrackAndTitleActivity::class.java)
             val args = Bundle()
-            args.putString(TITLE_ARGUMENT_KEY, entity.getAlbum())
+            args.putString(TITLE_ARGUMENT_KEY, entity.album)
             args.putSerializable(ENTITY_ARGUMENT_KEY, entity)
             intent.putExtras(args)
             startActivity(intent)
@@ -86,14 +86,14 @@ class FilteredAlbumAndTitleActivity : FilteredActivity() {
         val result = ArrayList<AdapterEntity>(entities.size + 2)
 
         for (i in entities.indices) {
-            if (addAlbums && entities[i].getTag() == Tag.ALBUM) {
+            if (addAlbums && entities[i].tag == Tag.ALBUM) {
                 if (addAlbumSection) {
                     result.add(SectionAdapterEntity(getString(R.string.library_albums_section)))
                     addAlbumSection = false
                 }
                 result.add(FilteredAlbumAdapterEntity(entities[i]))
             }
-            if (entities[i].getTag() == Tag.TITLE) {
+            if (entities[i].tag == Tag.TITLE) {
                 if (addTitleSection) {
                     result.add(SectionAdapterEntity(getString(R.string.library_titles_section)))
                     addTitleSection = false
@@ -110,7 +110,7 @@ class FilteredAlbumAndTitleActivity : FilteredActivity() {
     }
 
     private fun goToLastFm() {
-        val artist = getEntityArgument()!!.getArtist()
+        val artist = getEntityArgument()!!.artist
 
         if (artist.isNullOrEmpty()) {
             Boast.makeText(this, R.string.library_action_not_possible).show()
@@ -129,7 +129,7 @@ class FilteredAlbumAndTitleActivity : FilteredActivity() {
 
     private fun hasAlbum(entities: Array<LibraryEntity>): Boolean {
         for (i in entities.indices) {
-            if (entities[i].getTag() == Tag.ALBUM && !entities[i].getAlbum().isNullOrEmpty()) {
+            if (entities[i].tag == Tag.ALBUM && !entities[i].album.isNullOrEmpty()) {
                 return true
             }
         }

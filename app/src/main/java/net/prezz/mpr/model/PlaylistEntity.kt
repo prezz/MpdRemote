@@ -4,72 +4,22 @@ import java.io.Serializable
 
 import net.prezz.mpr.model.UriEntity.UriType
 
-// KOTLIN-REVIEW: This class still uses Java-style getters (fun getX()) instead of `val` properties.
-// Deferred deliberately: the getter names (getArtist/getAlbum/getTitle/getName/getDisc/getTrack/
-// getTime/getPriority/getUriEntity/getId/getPosition) are NOT unique - they also exist on
-// LibraryEntity, MusicLibraryRecord, and (getTime/getPriority) the whole AdapterEntity UI hierarchy.
-// A safe conversion therefore needs a TYPE-AWARE refactor (IntelliJ: right-click a getter ->
-// "Refactor > Convert Java-style getter to property", or rename member), NOT a textual find/replace,
-// because a text swap can silently retarget a same-named getter on a different type and still compile.
+// KOTLIN-REVIEW:
 // The Builder below should then collapse into a data class with default (= null) constructor args;
 // see the notes on Builder.clear() and its loop reuse before doing so.
 class PlaylistEntity private constructor(
-    private val id: Int?,
-    private val position: Int?,
-    private val priority: Int?,
-    private val artist: String?,
-    private val album: String?,
-    private val disc: Int?,
-    private val track: Int?,
-    private val title: String?,
-    private val time: Int?,
-    private val name: String?,
-    private val uriEntity: UriEntity
+    val id: Int?,
+    val position: Int?,
+    val priority: Int?,
+    val artist: String?,
+    val album: String?,
+    val disc: Int?,
+    val track: Int?,
+    val title: String?,
+    val time: Int?,
+    val name: String?,
+    val uriEntity: UriEntity
 ) : Serializable {
-
-    fun getId(): Int? {
-        return id
-    }
-
-    fun getPosition(): Int? {
-        return position
-    }
-
-    fun getPriority(): Int? {
-        return priority
-    }
-
-    fun getArtist(): String? {
-        return artist
-    }
-
-    fun getAlbum(): String? {
-        return album
-    }
-
-    fun getDisc(): Int? {
-        return disc
-    }
-
-    fun getTrack(): Int? {
-        return track
-    }
-
-    fun getTitle(): String? {
-        return title
-    }
-
-    fun getTime(): Int? {
-        return time
-    }
-
-    fun getName(): String? {
-        return name
-    }
-
-    fun getUriEntity(): UriEntity {
-        return uriEntity
-    }
 
     override fun toString(): String {
         return "$id, $position, $priority, $artist, $album, $disc $track $title $time $name $uriEntity"

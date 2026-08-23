@@ -15,16 +15,16 @@ class PlaylistAdapterEntity(private val entity: PlaylistEntity, private val show
     override fun getText(): String {
         val sb = StringBuilder()
 
-        val track = entity.getTrack()
+        val track = entity.track
         if (track != null) {
             sb.append(String.format("%02d - ", track))
         }
 
-        val title = entity.getTitle()
+        val title = entity.title
         if (title != null) {
             sb.append(title)
         } else {
-            sb.append(entity.getUriEntity().getUriFilname())
+            sb.append(entity.uriEntity.getUriFilname())
         }
 
         return sb.toString()
@@ -33,23 +33,23 @@ class PlaylistAdapterEntity(private val entity: PlaylistEntity, private val show
     fun getSubText(): String {
         val sb = StringBuilder()
 
-        val artist = entity.getArtist()
+        val artist = entity.artist
         if (artist != null) {
             sb.append(artist)
         }
 
-        val album = entity.getAlbum()
+        val album = entity.album
         if (album != null) {
             sb.append(" - ")
             sb.append(album)
         }
 
         if (sb.isEmpty()) {
-            val name = entity.getName()
+            val name = entity.name
             if (name != null) {
                 sb.append(name)
             } else {
-                sb.append(entity.getUriEntity().getUriFilname())
+                sb.append(entity.uriEntity.getUriFilname())
             }
         }
 
@@ -57,17 +57,17 @@ class PlaylistAdapterEntity(private val entity: PlaylistEntity, private val show
     }
 
     fun getTime(): String {
-        val time = entity.getTime()
+        val time = entity.time
         return if (time != null) String.format("%d:%02d", time / 60, time % 60) else ""
     }
 
     fun getPriority(): String? {
-        val priority = entity.getPriority()
+        val priority = entity.priority
         return if (showPriority && priority != null) priority.toString() else null
     }
 
     fun prioritized(): Boolean {
-        val priority = entity.getPriority()
+        val priority = entity.priority
         return priority != null && priority > 0
     }
 

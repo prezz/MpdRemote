@@ -11,23 +11,23 @@ class AlbumAdapterEntity(entity: LibraryEntity, private val sortByArtist: Boolea
     }
 
     override fun getText(): String {
-        val album = if (sortByArtist) getEntity().getAlbum() else getEntity().getMetaAlbum()
+        val album = if (sortByArtist) getEntity().album else getEntity().metaAlbum
         return album ?: ""
     }
 
     override fun getSubText(): String {
-        val artist = if (sortByArtist) getEntity().getMetaArtist() else getEntity().getLookupArtist()
+        val artist = if (sortByArtist) getEntity().metaArtist else getEntity().lookupArtist
         return artist ?: ""
     }
 
     @SuppressLint("DefaultLocale")
     override fun getTime(): String {
-        val metaLength = getEntity().getMetaLength()
+        val metaLength = getEntity().metaLength
         return if (metaLength != null) String.format("%d:%02d", metaLength.toInt() / 60, metaLength.toInt() % 60) else ""
     }
 
     override fun getData(): String {
-        val playedDaysAgo = getEntity().getPlayedDaysAgo()
+        val playedDaysAgo = getEntity().playedDaysAgo
         return if (playedDaysAgo != null) String.format("%d", playedDaysAgo) else "-"
     }
 

@@ -188,11 +188,11 @@ class LibraryArrayAdapter : ArrayAdapter<AdapterEntity>, SectionIndexer {
 
             coverView!!.setImageBitmap(null)
             val entity = adapterEntity.getEntity()
-            if (entity.getTag() == Tag.ALBUM) {
+            if (entity.tag == Tag.ALBUM) {
                 coverView!!.visibility = View.VISIBLE
-                val compilation = entity.getMetaCompilation()
-                val artist = if (compilation == java.lang.Boolean.TRUE) null else entity.getLookupArtist()
-                val album = entity.getLookupAlbum()
+                val compilation = entity.metaCompilation
+                val artist = if (compilation == java.lang.Boolean.TRUE) null else entity.lookupArtist
+                val album = entity.lookupAlbum
                 loaderTask = ExternalInformationService.getCover(artist, album, coverSize, CoverReceiver { bitmap ->
                     coverView!!.setImageBitmap(bitmap)
                 })

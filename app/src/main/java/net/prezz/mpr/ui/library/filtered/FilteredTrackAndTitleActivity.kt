@@ -202,7 +202,7 @@ class FilteredTrackAndTitleActivity : FilteredActivity(), ActivityResultCallback
 
         var length = 0
         for (e in entities) {
-            length += (e as LibraryAdapterEntity).getEntity().getMetaLength() ?: 0
+            length += (e as LibraryAdapterEntity).getEntity().metaLength ?: 0
         }
         val hours = length / 3600
         val remaining = length % 3600
@@ -220,7 +220,7 @@ class FilteredTrackAndTitleActivity : FilteredActivity(), ActivityResultCallback
     private fun getYear(entities: Array<AdapterEntity>): String {
         val years = TreeSet<Int>()
         for (e in entities) {
-            val year = (e as LibraryAdapterEntity).getEntity().getMetaYear()
+            val year = (e as LibraryAdapterEntity).getEntity().metaYear
             if (year != null) {
                 years.add(year)
             }
@@ -240,7 +240,7 @@ class FilteredTrackAndTitleActivity : FilteredActivity(), ActivityResultCallback
     private fun getGenre(entities: Array<AdapterEntity>): String {
         val genres = TreeSet<String>()
         for (e in entities) {
-            val genre = (e as LibraryAdapterEntity).getEntity().getMetaGenre()
+            val genre = (e as LibraryAdapterEntity).getEntity().metaGenre
             if (genre != null) {
                 genres.add(genre)
             }
@@ -261,7 +261,7 @@ class FilteredTrackAndTitleActivity : FilteredActivity(), ActivityResultCallback
         val artists = HashSet<String?>()
         if (entities != null) {
             for (entity in entities) {
-                artists.add((entity as LibraryAdapterEntity).getEntity().getArtist())
+                artists.add((entity as LibraryAdapterEntity).getEntity().artist)
             }
         }
         return artists
@@ -276,7 +276,7 @@ class FilteredTrackAndTitleActivity : FilteredActivity(), ActivityResultCallback
         val albums = HashSet<String?>()
         if (entities != null) {
             for (entity in entities) {
-                albums.add((entity as LibraryAdapterEntity).getEntity().getAlbum())
+                albums.add((entity as LibraryAdapterEntity).getEntity().album)
             }
         }
 

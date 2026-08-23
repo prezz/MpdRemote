@@ -28,10 +28,10 @@ class MpdGetFilteredTracksAndTitlesCommand(entity: LibraryEntity) :
                     val metaLength = c.getInt(8)
                     val metaYear = if (c.isNull(9)) null else c.getInt(9)
                     val metaGenre = c.getString(10)
-                    result[i++] = entityBuilder.clear().setTag(Tag.TITLE).setGenre(entity.getGenre()).setAlbum(entity.getAlbum()).setArtist(artist)
+                    result[i++] = entityBuilder.clear().setTag(Tag.TITLE).setGenre(entity.genre).setAlbum(entity.album).setArtist(artist)
                         .setMetaArtist(metaArtist).setAlbumArtist(albumArtist).setMetaAlbumArtist(metaAlbumArtist).setComposer(composer).setTitle(title)
-                        .setUriEntity(entity.getUriEntity()).setMetaDisc(disc).setMetaTrack(track).setMetaLength(metaLength).setMetaYear(metaYear).setMetaGenre(metaGenre)
-                        .setUriFilter(entity.getUriFilter()).build()
+                        .setUriEntity(entity.uriEntity).setMetaDisc(disc).setMetaTrack(track).setMetaLength(metaLength).setMetaYear(metaYear).setMetaGenre(metaGenre)
+                        .setUriFilter(entity.uriFilter).build()
                 } while (c.moveToNext())
             }
             @Suppress("UNCHECKED_CAST")

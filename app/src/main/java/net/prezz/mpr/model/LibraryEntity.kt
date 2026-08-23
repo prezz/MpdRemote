@@ -5,133 +5,37 @@ import java.util.Collections
 import java.util.SortedSet
 
 
-// KOTLIN-REVIEW: Still uses Java-style getters (fun getX()) instead of `val` properties. Deferred
-// because the getter names (getArtist/getAlbum/getTitle/getGenre/getUriEntity/...) collide with
-// PlaylistEntity, MusicLibraryRecord, and the AdapterEntity hierarchy, so converting safely needs a
-// TYPE-AWARE IDE refactor (IntelliJ "Convert Java-style getter to property" / rename member), not a
-// textual replace (a text swap could retarget a same-named getter on another type and still compile).
+// KOTLIN-REVIEW:
 // The Builder below should then become a data class with default (= null) args - but see the Builder
 // note: its setMeta* methods carry real truncation logic that must move into init/factory code.
 class LibraryEntity private constructor(
-    private val tag: Tag?,
-    private val artist: String?,
-    private val albumArtist: String?,
-    private val composer: String?,
-    private val album: String?,
-    private val title: String?,
-    private val genre: String?,
-    private val uriEntity: UriEntity?,
-    private val metaDisc: Int?,
-    private val metaTrack: Int?,
-    private val metaArtist: String?,
-    private val metaAlbumArtist: String?,
-    private val metaAlbum: String?,
-    private val metaGenre: String?,
-    private val metaCount: Int?,
-    private val metaYear: Int?,
-    private val metaLength: Int?,
-    private val metaCompilation: Boolean?,
-    private val lookupArtist: String?,
-    private val lookupAlbum: String?,
-    private val uriFilter: SortedSet<String>?,
-    private val playedDaysAgo: Int?,
-    private val playedCount: Int?
+    val tag: Tag?,
+    val artist: String?,
+    val albumArtist: String?,
+    val composer: String?,
+    val album: String?,
+    val title: String?,
+    val genre: String?,
+    val uriEntity: UriEntity?,
+    val metaDisc: Int?,
+    val metaTrack: Int?,
+    val metaArtist: String?,
+    val metaAlbumArtist: String?,
+    val metaAlbum: String?,
+    val metaGenre: String?,
+    val metaCount: Int?,
+    val metaYear: Int?,
+    val metaLength: Int?,
+    val metaCompilation: Boolean?,
+    val lookupArtist: String?,
+    val lookupAlbum: String?,
+    val uriFilter: SortedSet<String>?,
+    val playedDaysAgo: Int?,
+    val playedCount: Int?
 ) : Serializable {
 
     //order is important as it impacts the priority used in sorting
     enum class Tag { ARTIST, ALBUM_ARTIST, COMPOSER, ALBUM, TITLE, GENRE }
-
-    fun getTag(): Tag? {
-        return tag
-    }
-
-    fun getArtist(): String? {
-        return artist
-    }
-
-    fun getAlbumArtist(): String? {
-        return albumArtist
-    }
-
-    fun getComposer(): String? {
-        return composer
-    }
-
-    fun getAlbum(): String? {
-        return album
-    }
-
-    fun getTitle(): String? {
-        return title
-    }
-
-    fun getGenre(): String? {
-        return genre
-    }
-
-    fun getUriEntity(): UriEntity? {
-        return uriEntity
-    }
-
-    fun getMetaDisc(): Int? {
-        return metaDisc
-    }
-
-    fun getMetaTrack(): Int? {
-        return metaTrack
-    }
-
-    fun getMetaArtist(): String? {
-        return metaArtist
-    }
-
-    fun getMetaAlbumArtist(): String? {
-        return metaAlbumArtist
-    }
-
-    fun getMetaAlbum(): String? {
-        return metaAlbum
-    }
-
-    fun getMetaGenre(): String? {
-        return metaGenre
-    }
-
-    fun getMetaCount(): Int? {
-        return metaCount
-    }
-
-    fun getMetaYear(): Int? {
-        return metaYear
-    }
-
-    fun getMetaLength(): Int? {
-        return metaLength
-    }
-
-    fun getMetaCompilation(): Boolean? {
-        return metaCompilation
-    }
-
-    fun getLookupArtist(): String? {
-        return lookupArtist
-    }
-
-    fun getLookupAlbum(): String? {
-        return lookupAlbum
-    }
-
-    fun getPlayedDaysAgo(): Int? {
-        return playedDaysAgo
-    }
-
-    fun getPlayedCount(): Int? {
-        return playedCount
-    }
-
-    fun getUriFilter(): SortedSet<String>? {
-        return if (uriFilter != null) Collections.unmodifiableSortedSet(uriFilter) else null
-    }
 
     override fun equals(other: Any?): Boolean {
         if (this === other) {
@@ -407,7 +311,8 @@ class LibraryEntity private constructor(
         }
 
         fun setUriFilter(uriFilter: SortedSet<String>?): Builder {
-            this.uriFilter = uriFilter
+
+            this.uriFilter = uriFilter?.let { Collections.unmodifiableSortedSet(it) }
             return this
         }
 

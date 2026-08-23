@@ -106,17 +106,17 @@ class PlayerPlaylistFragment : Fragment(), PlayerFragment, OnItemClickListener {
                     0 -> doPlay(position)
                     1 -> {
                         if (position != playerStatus.currentSong) {
-                            MusicPlayerControl.sendControlCommands(listOf(DeleteFromPlaylistCommand(position), PrioritizeUriCommand(playlistEntity.getUriEntity())))
+                            MusicPlayerControl.sendControlCommands(listOf(DeleteFromPlaylistCommand(position), PrioritizeUriCommand(playlistEntity.uriEntity)))
                         }
                     }
                     2 -> MusicPlayerControl.sendControlCommands(listOf(DeleteFromPlaylistCommand(position), UpdatePrioritiesCommand()))
                     3 -> {
                         val identifiers = ArrayList<Int>()
-                        val album = playlistEntity.getAlbum()
+                        val album = playlistEntity.album
                         for (adapterEntity in entities) {
                             val e = adapterEntity.getEntity()
-                            if (album == e.getAlbum()) {
-                                identifiers.add(e.getId()!!)
+                            if (album == e.album) {
+                                identifiers.add(e.id!!)
                             }
                         }
                         if (identifiers.isNotEmpty()) {
@@ -206,7 +206,7 @@ class PlayerPlaylistFragment : Fragment(), PlayerFragment, OnItemClickListener {
         }
         val entity = adapterEntities?.get(id) ?: return
         val playlistEntity = entity.getEntity()
-        MusicPlayerControl.sendControlCommands(listOf(PlayCommand(playlistEntity.getId()), UpdatePrioritiesCommand()))
+        MusicPlayerControl.sendControlCommands(listOf(PlayCommand(playlistEntity.id), UpdatePrioritiesCommand()))
     }
 
     private fun findListView(): DragListView {
@@ -249,7 +249,7 @@ class PlayerPlaylistFragment : Fragment(), PlayerFragment, OnItemClickListener {
             setItems(items) { _, which ->
                 when (which) {
                     0 -> {
-                        val artist = playlistEntity.getArtist()
+                        val artist = playlistEntity.artist
                         if (!artist.isNullOrEmpty()) {
                             val intent = Intent(requireActivity(), FilteredAlbumAndTitleActivity::class.java)
                             val args = Bundle()
@@ -262,7 +262,7 @@ class PlayerPlaylistFragment : Fragment(), PlayerFragment, OnItemClickListener {
                         }
                     }
                     1 -> {
-                        val album = playlistEntity.getAlbum()
+                        val album = playlistEntity.album
                         if (!album.isNullOrEmpty()) {
                             val intent = Intent(requireActivity(), FilteredTrackAndTitleActivity::class.java)
                             val args = Bundle()
@@ -294,7 +294,7 @@ class PlayerPlaylistFragment : Fragment(), PlayerFragment, OnItemClickListener {
             if (from > to) { // moving up in list
                 System.arraycopy(entities, to, entities, to + 1, from - to)
                 entities[to] = movingEntity
-                MusicPlayerControl.sendControlCommands(listOf(MoveInPlaylistCommand(movingEntity.getEntity().getId()!!, to), UpdatePrioritiesCommand()))
+                MusicPlayerControl.sendControlCommands(listOf(MoveInPlaylistCommand(movingEntity.getEntity().id!!, to), UpdatePrioritiesCommand()))
                 if (from > playerStatus.currentSong && to <= playerStatus.currentSong) {
                     refreshEntities(playerStatus.currentSong + 1, playerStatus.state)
                 } else if (from == playerStatus.currentSong) {
@@ -305,7 +305,7 @@ class PlayerPlaylistFragment : Fragment(), PlayerFragment, OnItemClickListener {
             } else if (from < to) { // moving down in list
                 System.arraycopy(entities, from + 1, entities, from, to - from)
                 entities[to] = movingEntity
-                MusicPlayerControl.sendControlCommands(listOf(MoveInPlaylistCommand(movingEntity.getEntity().getId()!!, to), UpdatePrioritiesCommand()))
+                MusicPlayerControl.sendControlCommands(listOf(MoveInPlaylistCommand(movingEntity.getEntity().id!!, to), UpdatePrioritiesCommand()))
                 if (from < playerStatus.currentSong && to >= playerStatus.currentSong) {
                     refreshEntities(playerStatus.currentSong - 1, playerStatus.state)
                 } else if (from == playerStatus.currentSong) {

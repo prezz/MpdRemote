@@ -39,7 +39,7 @@ class FilteredAlbumsActivity : FilteredActivity() {
 
             val intent = Intent(this, FilteredTrackAndTitleActivity::class.java)
             val args = Bundle()
-            args.putString(TITLE_ARGUMENT_KEY, entity.getAlbum())
+            args.putString(TITLE_ARGUMENT_KEY, entity.album)
             args.putSerializable(ENTITY_ARGUMENT_KEY, entity)
             intent.putExtras(args)
             startActivity(intent)
@@ -51,7 +51,7 @@ class FilteredAlbumsActivity : FilteredActivity() {
     }
 
     override fun createAdapterEntities(entities: Array<LibraryEntity>): Array<AdapterEntity> {
-        val sections = entities.isNotEmpty() && entities[0].getAlbum().isNullOrEmpty()
+        val sections = entities.isNotEmpty() && entities[0].album.isNullOrEmpty()
         var tracksSection = sections
         var albumsSection = sections
 
@@ -60,7 +60,7 @@ class FilteredAlbumsActivity : FilteredActivity() {
             if (tracksSection) {
                 result.add(SectionAdapterEntity(getString(R.string.library_titles_section)))
                 tracksSection = false
-            } else if (albumsSection && !entities[i].getAlbum().isNullOrEmpty()) {
+            } else if (albumsSection && !entities[i].album.isNullOrEmpty()) {
                 result.add(SectionAdapterEntity(getString(R.string.library_albums_section)))
                 albumsSection = false
             }

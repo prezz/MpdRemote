@@ -57,8 +57,8 @@ class MpdGetAlbumsCommand(sortByArtist: Boolean, entity: LibraryEntity) :
                     val metaCompilation = c.getInt(5) > 1
 
                     if (album.isNullOrEmpty()) {
-                        val b = entityBuilder.clear().setTag(Tag.ALBUM).setGenre(entity.getGenre()).setAlbum(album).setUriEntity(entity.getUriEntity()).setMetaAlbum(metaAlbum).setMetaArtist(metaArtist)
-                            .setLookupArtist(artist).setLookupAlbum(album).setMetaCompilation(metaCompilation).setMetaLength(metaLength).setUriFilter(entity.getUriFilter())
+                        val b = entityBuilder.clear().setTag(Tag.ALBUM).setGenre(entity.genre).setAlbum(album).setUriEntity(entity.uriEntity).setMetaAlbum(metaAlbum).setMetaArtist(metaArtist)
+                            .setLookupArtist(artist).setLookupAlbum(album).setMetaCompilation(metaCompilation).setMetaLength(metaLength).setUriFilter(entity.uriFilter)
 
                         val playData = playDataMap.getOrDefault(album, PlayData(null, null))
                         b.setPlayedDaysAgo(playData.daysAgo)
@@ -66,8 +66,8 @@ class MpdGetAlbumsCommand(sortByArtist: Boolean, entity: LibraryEntity) :
 
                         tracks.add(b.build())
                     } else if (sortByArtist && metaCompilation) {
-                        val b = entityBuilder.clear().setTag(Tag.ALBUM).setGenre(entity.getGenre()).setAlbum(album).setUriEntity(entity.getUriEntity()).setMetaAlbum(metaAlbum).setMetaArtist(VARIOUS)
-                            .setLookupArtist(VARIOUS).setLookupAlbum(album).setMetaCompilation(metaCompilation).setMetaLength(metaLength).setUriFilter(entity.getUriFilter())
+                        val b = entityBuilder.clear().setTag(Tag.ALBUM).setGenre(entity.genre).setAlbum(album).setUriEntity(entity.uriEntity).setMetaAlbum(metaAlbum).setMetaArtist(VARIOUS)
+                            .setLookupArtist(VARIOUS).setLookupAlbum(album).setMetaCompilation(metaCompilation).setMetaLength(metaLength).setUriFilter(entity.uriFilter)
 
                         val playData = playDataMap.getOrDefault(album, PlayData(null, null))
                         b.setPlayedDaysAgo(playData.daysAgo)
@@ -75,8 +75,8 @@ class MpdGetAlbumsCommand(sortByArtist: Boolean, entity: LibraryEntity) :
 
                         compilations.add(b.build())
                     } else {
-                        val b = entityBuilder.clear().setTag(Tag.ALBUM).setGenre(entity.getGenre()).setAlbum(album).setUriEntity(entity.getUriEntity()).setMetaAlbum(metaAlbum).setMetaArtist(metaArtist)
-                            .setLookupArtist(artist).setLookupAlbum(album).setMetaCompilation(metaCompilation).setMetaLength(metaLength).setUriFilter(entity.getUriFilter())
+                        val b = entityBuilder.clear().setTag(Tag.ALBUM).setGenre(entity.genre).setAlbum(album).setUriEntity(entity.uriEntity).setMetaAlbum(metaAlbum).setMetaArtist(metaArtist)
+                            .setLookupArtist(artist).setLookupAlbum(album).setMetaCompilation(metaCompilation).setMetaLength(metaLength).setUriFilter(entity.uriFilter)
 
                         val playData = playDataMap.getOrDefault(album, PlayData(null, null))
                         b.setPlayedDaysAgo(playData.daysAgo)
@@ -91,7 +91,7 @@ class MpdGetAlbumsCommand(sortByArtist: Boolean, entity: LibraryEntity) :
             }
 
             if (sortByArtist) {
-                compilations.sortWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.getAlbum()!! })
+                compilations.sortWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.album!! })
 
                 result.addAll(compilationIndex, compilations)
             }

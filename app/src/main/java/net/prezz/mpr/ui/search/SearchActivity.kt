@@ -401,35 +401,35 @@ class SearchActivity : AppCompatActivity(), OnItemClickListener, SearchView.OnQu
         var addAlbumSection = true
         var addTitleSection = true
         for (i in libraryEntities.indices) {
-            if (libraryEntities[i].getTag() == Tag.ARTIST) {
+            if (libraryEntities[i].tag == Tag.ARTIST) {
                 if (addArtistSection) {
                     result.add(SectionAdapterEntity(getString(R.string.search_artist_section)))
                     addArtistSection = false
                 }
                 result.add(ArtistAdapterEntity(libraryEntities[i]))
             }
-            if (libraryEntities[i].getTag() == Tag.ALBUM_ARTIST) {
+            if (libraryEntities[i].tag == Tag.ALBUM_ARTIST) {
                 if (addAlbumArtistSection) {
                     result.add(SectionAdapterEntity(getString(R.string.search_album_artist_section)))
                     addAlbumArtistSection = false
                 }
                 result.add(ArtistAdapterEntity(libraryEntities[i]))
             }
-            if (libraryEntities[i].getTag() == Tag.COMPOSER) {
+            if (libraryEntities[i].tag == Tag.COMPOSER) {
                 if (addComposerSection) {
                     result.add(SectionAdapterEntity(getString(R.string.search_composer_section)))
                     addComposerSection = false
                 }
                 result.add(ArtistAdapterEntity(libraryEntities[i]))
             }
-            if (libraryEntities[i].getTag() == Tag.ALBUM) {
+            if (libraryEntities[i].tag == Tag.ALBUM) {
                 if (addAlbumSection) {
                     result.add(SectionAdapterEntity(getString(R.string.search_albums_section)))
                     addAlbumSection = false
                 }
                 result.add(AlbumAdapterEntity(libraryEntities[i], false))
             }
-            if (libraryEntities[i].getTag() == Tag.TITLE) {
+            if (libraryEntities[i].tag == Tag.TITLE) {
                 if (addTitleSection) {
                     result.add(SectionAdapterEntity(getString(R.string.search_titles_section)))
                     addTitleSection = false

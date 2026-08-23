@@ -40,7 +40,7 @@ class LibraryAlbumFragment : LibraryFragment() {
 
             val intent = Intent(activity, FilteredTrackAndTitleActivity::class.java)
             val args = Bundle()
-            args.putString(FilteredActivity.TITLE_ARGUMENT_KEY, entity.getAlbum())
+            args.putString(FilteredActivity.TITLE_ARGUMENT_KEY, entity.album)
             args.putSerializable(FilteredActivity.ENTITY_ARGUMENT_KEY, entity)
             intent.putExtras(args)
             startActivity(intent)
@@ -50,11 +50,11 @@ class LibraryAlbumFragment : LibraryFragment() {
     override fun onContextMenuItemSelected(which: Int, entity: LibraryAdapterEntity) {
         if (which == 5) {
             val libraryEntity = entity.getEntity()
-            val artistEntity = LibraryEntity.createBuilder().setTag(Tag.ARTIST).setArtist(libraryEntity.getLookupArtist()).setUriEntity(libraryEntity.getUriEntity()).setUriFilter(libraryEntity.getUriFilter()).build()
+            val artistEntity = LibraryEntity.createBuilder().setTag(Tag.ARTIST).setArtist(libraryEntity.lookupArtist).setUriEntity(libraryEntity.uriEntity).setUriFilter(libraryEntity.uriFilter).build()
 
             val intent = Intent(activity, FilteredAlbumAndTitleActivity::class.java)
             val args = Bundle()
-            args.putString(FilteredActivity.TITLE_ARGUMENT_KEY, artistEntity.getArtist())
+            args.putString(FilteredActivity.TITLE_ARGUMENT_KEY, artistEntity.artist)
             args.putSerializable(FilteredActivity.ENTITY_ARGUMENT_KEY, artistEntity)
             intent.putExtras(args)
             startActivity(intent)
@@ -64,7 +64,7 @@ class LibraryAlbumFragment : LibraryFragment() {
     }
 
     override fun getContextMenuItems(entity: LibraryEntity): Array<String> {
-        return if (entity.getMetaCompilation() == false) {
+        return if (entity.metaCompilation == false) {
             resources.getStringArray(R.array.library_album_selected_menu)
         } else {
             resources.getStringArray(R.array.library_selected_menu)
@@ -81,7 +81,7 @@ class LibraryAlbumFragment : LibraryFragment() {
     }
 
     override fun createAdapterEntities(entities: Array<LibraryEntity>): Array<AdapterEntity> {
-        val sections = entities.isNotEmpty() && entities[0].getAlbum().isNullOrEmpty()
+        val sections = entities.isNotEmpty() && entities[0].album.isNullOrEmpty()
         var tracksSection = sections
         var albumsSection = sections
 
@@ -90,7 +90,7 @@ class LibraryAlbumFragment : LibraryFragment() {
             if (tracksSection) {
                 result.add(SectionAdapterEntity(getString(R.string.library_titles_section)))
                 tracksSection = false
-            } else if (albumsSection && !entities[i].getAlbum().isNullOrEmpty()) {
+            } else if (albumsSection && !entities[i].album.isNullOrEmpty()) {
                 result.add(SectionAdapterEntity(getString(R.string.library_albums_section)))
                 albumsSection = false
             }

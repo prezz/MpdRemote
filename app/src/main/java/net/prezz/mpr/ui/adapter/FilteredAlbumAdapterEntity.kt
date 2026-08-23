@@ -8,13 +8,13 @@ import net.prezz.mpr.ui.ApplicationActivator
 class FilteredAlbumAdapterEntity(entity: LibraryEntity) : LibraryAdapterEntity(entity) {
 
     override fun getText(): String {
-        return getEntity().getMetaAlbum() ?: ""
+        return getEntity().metaAlbum ?: ""
     }
 
     override fun getSubText(): String {
         val sb = StringBuilder()
 
-        val metaCount = getEntity().getMetaCount()
+        val metaCount = getEntity().metaCount
         if (metaCount != null) {
             sb.append(metaCount)
             sb.append(" ")
@@ -30,12 +30,12 @@ class FilteredAlbumAdapterEntity(entity: LibraryEntity) : LibraryAdapterEntity(e
 
     @SuppressLint("DefaultLocale")
     override fun getTime(): String {
-        val metaLength = getEntity().getMetaLength()
+        val metaLength = getEntity().metaLength
         return if (metaLength != null) String.format("%d:%02d", metaLength.toInt() / 60, metaLength.toInt() % 60) else ""
     }
 
     override fun getData(): String {
-        val playedDaysAgo = getEntity().getPlayedDaysAgo()
+        val playedDaysAgo = getEntity().playedDaysAgo
         return if (playedDaysAgo != null) String.format("%d", playedDaysAgo) else "-"
     }
 

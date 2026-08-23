@@ -87,11 +87,11 @@ class MiniControlHelper(private val activity: Activity) : StatusListener {
                 val artistTextView = activity.findViewById<TextView>(R.id.control_text_playing_artist)
                 val titleTextView = activity.findViewById<TextView>(R.id.control_text_playing_title)
                 if (response != null) {
-                    val artist = response.getArtist()
+                    val artist = response.artist
                     if (artist != null) {
                         artistTextView.text = artist
                     } else {
-                        val name = response.getName()
+                        val name = response.name
                         if (name != null) {
                             artistTextView.text = name
                         } else {
@@ -99,14 +99,14 @@ class MiniControlHelper(private val activity: Activity) : StatusListener {
                         }
                     }
 
-                    val track = response.getTrack()
-                    val title = response.getTitle()
+                    val track = response.track
+                    val title = response.title
                     if (track != null && title != null) {
                         titleTextView.text = "$track - $title"
                     } else if (title != null) {
                         titleTextView.text = title
                     } else {
-                        titleTextView.text = response.getUriEntity().getUriFilname()
+                        titleTextView.text = response.uriEntity.getUriFilname()
                     }
                 } else {
                     artistTextView.text = ""

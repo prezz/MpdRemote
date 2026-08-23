@@ -20,7 +20,7 @@ class MpdGetGenresCommand(entity: LibraryEntity) :
                 do {
                     val genre = c.getString(0)
                     val metaCount = c.getInt(1)
-                    result[i++] = entityBuilder.clear().setTag(Tag.GENRE).setGenre(genre).setUriEntity(entity.getUriEntity()).setUriFilter(entity.getUriFilter()).setMetaCount(metaCount).build()
+                    result[i++] = entityBuilder.clear().setTag(Tag.GENRE).setGenre(genre).setUriEntity(entity.uriEntity).setUriFilter(entity.uriFilter).setMetaCount(metaCount).build()
                 } while (c.moveToNext())
             }
             @Suppress("UNCHECKED_CAST")

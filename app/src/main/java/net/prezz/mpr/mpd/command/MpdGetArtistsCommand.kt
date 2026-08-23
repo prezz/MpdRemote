@@ -21,7 +21,7 @@ class MpdGetArtistsCommand(entity: LibraryEntity) :
                     val artist = c.getString(0)
                     val metaArtist = c.getString(1)
                     val metaCount = c.getInt(2)
-                    libraryEntities.add(entityBuilder.clear().setTag(Tag.ARTIST).setArtist(artist).setUriEntity(entity.getUriEntity()).setMetaArtist(metaArtist).setMetaCount(metaCount).setUriFilter(entity.getUriFilter()).build())
+                    libraryEntities.add(entityBuilder.clear().setTag(Tag.ARTIST).setArtist(artist).setUriEntity(entity.uriEntity).setMetaArtist(metaArtist).setMetaCount(metaCount).setUriFilter(entity.uriFilter).build())
                 } while (c.moveToNext())
             }
         } finally {
@@ -35,7 +35,7 @@ class MpdGetArtistsCommand(entity: LibraryEntity) :
                     val albumArtist = c.getString(0)
                     val metaAlbumArtist = c.getString(1)
                     val metaCount = c.getInt(2)
-                    libraryEntities.add(entityBuilder.clear().setTag(Tag.ALBUM_ARTIST).setAlbumArtist(albumArtist).setUriEntity(entity.getUriEntity()).setMetaAlbumArtist(metaAlbumArtist).setMetaCount(metaCount).setUriFilter(entity.getUriFilter()).build())
+                    libraryEntities.add(entityBuilder.clear().setTag(Tag.ALBUM_ARTIST).setAlbumArtist(albumArtist).setUriEntity(entity.uriEntity).setMetaAlbumArtist(metaAlbumArtist).setMetaCount(metaCount).setUriFilter(entity.uriFilter).build())
                 } while (c.moveToNext())
             }
         } finally {
@@ -48,7 +48,7 @@ class MpdGetArtistsCommand(entity: LibraryEntity) :
                 do {
                     val composer = c.getString(0)
                     val metaCount = c.getInt(1)
-                    libraryEntities.add(entityBuilder.clear().setTag(Tag.COMPOSER).setComposer(composer).setUriEntity(entity.getUriEntity()).setMetaCount(metaCount).setUriFilter(entity.getUriFilter()).build())
+                    libraryEntities.add(entityBuilder.clear().setTag(Tag.COMPOSER).setComposer(composer).setUriEntity(entity.uriEntity).setMetaCount(metaCount).setUriFilter(entity.uriFilter).build())
                 } while (c.moveToNext())
             }
         } finally {

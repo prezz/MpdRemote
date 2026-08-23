@@ -50,21 +50,21 @@ class LibraryArtistFragment : LibraryFragment() {
         var addAlbumArtistSection = true
         var addComposerSection = true
         for (i in entities.indices) {
-            if (entities[i].getTag() == Tag.ARTIST) {
+            if (entities[i].tag == Tag.ARTIST) {
                 if (addArtistSection) {
                     result.add(SectionAdapterEntity(getString(R.string.library_artists)))
                     addArtistSection = false
                 }
                 result.add(ArtistAdapterEntity(entities[i]))
             }
-            if (entities[i].getTag() == Tag.ALBUM_ARTIST) {
+            if (entities[i].tag == Tag.ALBUM_ARTIST) {
                 if (addAlbumArtistSection) {
                     result.add(SectionAdapterEntity(getString(R.string.library_album_artists)))
                     addAlbumArtistSection = false
                 }
                 result.add(ArtistAdapterEntity(entities[i]))
             }
-            if (entities[i].getTag() == Tag.COMPOSER) {
+            if (entities[i].tag == Tag.COMPOSER) {
                 if (addComposerSection) {
                     result.add(SectionAdapterEntity(getString(R.string.library_composers)))
                     addComposerSection = false

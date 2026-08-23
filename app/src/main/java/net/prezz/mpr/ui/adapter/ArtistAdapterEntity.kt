@@ -8,10 +8,10 @@ class ArtistAdapterEntity(entity: LibraryEntity) : LibraryAdapterEntity(entity) 
 
     override fun getText(): String {
         val entity = getEntity()
-        return when (entity.getTag()) {
-            LibraryEntity.Tag.ARTIST -> entity.getMetaArtist() ?: ""
-            LibraryEntity.Tag.ALBUM_ARTIST -> entity.getMetaAlbumArtist() ?: ""
-            LibraryEntity.Tag.COMPOSER -> entity.getComposer() ?: ""
+        return when (entity.tag) {
+            LibraryEntity.Tag.ARTIST -> entity.metaArtist ?: ""
+            LibraryEntity.Tag.ALBUM_ARTIST -> entity.metaAlbumArtist ?: ""
+            LibraryEntity.Tag.COMPOSER -> entity.composer ?: ""
             else -> ""
         }
     }
@@ -19,7 +19,7 @@ class ArtistAdapterEntity(entity: LibraryEntity) : LibraryAdapterEntity(entity) 
     override fun getSubText(): String {
         val sb = StringBuilder()
 
-        val metaCount = getEntity().getMetaCount()
+        val metaCount = getEntity().metaCount
         if (metaCount != null) {
             sb.append(metaCount)
             sb.append(" ")
@@ -43,10 +43,10 @@ class ArtistAdapterEntity(entity: LibraryEntity) : LibraryAdapterEntity(entity) 
 
     fun getEntityText(): String {
         val entity = getEntity()
-        return when (entity.getTag()) {
-            LibraryEntity.Tag.ARTIST -> entity.getArtist() ?: ""
-            LibraryEntity.Tag.ALBUM_ARTIST -> entity.getAlbumArtist() ?: ""
-            LibraryEntity.Tag.COMPOSER -> entity.getComposer() ?: ""
+        return when (entity.tag) {
+            LibraryEntity.Tag.ARTIST -> entity.artist ?: ""
+            LibraryEntity.Tag.ALBUM_ARTIST -> entity.albumArtist ?: ""
+            LibraryEntity.Tag.COMPOSER -> entity.composer ?: ""
             else -> ""
         }
     }

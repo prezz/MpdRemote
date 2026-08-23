@@ -81,7 +81,7 @@ class MpdGetPlaylistDetailsCommand(storedPlaylist: StoredPlaylistEntity, partiti
         }
 
         if (sort) {
-            result.sortWith(compareBy { it.getPosition()!! })
+            result.sortWith(compareBy { it.position!! })
         }
 
         return result.toTypedArray()

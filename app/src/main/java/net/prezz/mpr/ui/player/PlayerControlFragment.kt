@@ -226,32 +226,32 @@ class PlayerControlFragment : Fragment(), PlayerFragment, View.OnClickListener {
             val oldArtist = artistTextView.text
             val oldAlbum = albumTextView.text
 
-            val artist = playingEntity.getArtist()
+            val artist = playingEntity.artist
             artistTextView.text = artist ?: ""
 
-            val album = playingEntity.getAlbum()
+            val album = playingEntity.album
             if (album != null) {
                 albumTextView.text = album
             } else if (artist.isNullOrEmpty()) {
-                val name = playingEntity.getName()
+                val name = playingEntity.name
                 if (name != null) {
                     albumTextView.text = name
                 } else {
-                    val uri = playingEntity.getUriEntity()
+                    val uri = playingEntity.uriEntity
                     albumTextView.text = uri?.getUriFilname() ?: ""
                 }
             } else {
                 albumTextView.text = ""
             }
 
-            val track = playingEntity.getTrack()
-            val title = playingEntity.getTitle()
+            val track = playingEntity.track
+            val title = playingEntity.title
             if (track != null && title != null) {
                 titleTextView.text = "$track - $title"
             } else if (title != null) {
                 titleTextView.text = title
             } else {
-                val uri = playingEntity.getUriEntity()
+                val uri = playingEntity.uriEntity
                 titleTextView.text = uri?.getUriFilname() ?: ""
             }
 
@@ -348,7 +348,7 @@ class PlayerControlFragment : Fragment(), PlayerFragment, View.OnClickListener {
         val entities = playlistEntities
         toastText = if (playerStatus.state != PlayerState.STOP && entities != null && songIndex < entities.size) {
             val nextEntity = entities[songIndex]
-            nextEntity.getArtist() + " - " + nextEntity.getTitle()
+            nextEntity.artist + " - " + nextEntity.title
         } else {
             "?"
         }
@@ -364,7 +364,7 @@ class PlayerControlFragment : Fragment(), PlayerFragment, View.OnClickListener {
                 when (which) {
                     0 -> {
                         val playingEntity = getPlayingEntity()
-                        val artist = playingEntity?.getArtist()
+                        val artist = playingEntity?.artist
                         if (playingEntity != null && !artist.isNullOrEmpty()) {
                             val intent = Intent(requireActivity(), FilteredAlbumAndTitleActivity::class.java)
                             val args = Bundle()
@@ -378,7 +378,7 @@ class PlayerControlFragment : Fragment(), PlayerFragment, View.OnClickListener {
                     }
                     1 -> {
                         val playingEntity = getPlayingEntity()
-                        val album = playingEntity?.getAlbum()
+                        val album = playingEntity?.album
                         if (playingEntity != null && !album.isNullOrEmpty()) {
                             val intent = Intent(requireActivity(), FilteredTrackAndTitleActivity::class.java)
                             val args = Bundle()
@@ -404,7 +404,7 @@ class PlayerControlFragment : Fragment(), PlayerFragment, View.OnClickListener {
                 when (which) {
                     0 -> {
                         val playingEntity = getPlayingEntity()
-                        val artist = playingEntity?.getArtist()
+                        val artist = playingEntity?.artist
                         if (playingEntity != null && !artist.isNullOrEmpty()) {
                             lastFmHandle.cancelTask()
                             lastFmHandle = ExternalInformationService.getArtistInfoUrls(artist, UrlReceiver { urls ->
@@ -420,8 +420,8 @@ class PlayerControlFragment : Fragment(), PlayerFragment, View.OnClickListener {
                     }
                     1 -> {
                         val playingEntity = getPlayingEntity()
-                        val artist = playingEntity?.getArtist()
-                        val album = playingEntity?.getAlbum()
+                        val artist = playingEntity?.artist
+                        val album = playingEntity?.album
                         if (playingEntity != null && !artist.isNullOrEmpty() && !album.isNullOrEmpty()) {
                             lastFmHandle.cancelTask()
                             lastFmHandle = ExternalInformationService.getAlbumInfoUrls(artist, album, UrlReceiver { urls ->
@@ -520,7 +520,7 @@ class PlayerControlFragment : Fragment(), PlayerFragment, View.OnClickListener {
             if (playerStatus.state == PlayerState.PLAY || playerStatus.state == PlayerState.PAUSE) {
                 val playingEntity = getPlayingEntity()
                 if (playingEntity != null) {
-                    MusicPlayerControl.sendControlCommand(SeekCommand(playingEntity.getId()!!, seekBar.progress))
+                    MusicPlayerControl.sendControlCommand(SeekCommand(playingEntity.id!!, seekBar.progress))
                 }
             }
         }

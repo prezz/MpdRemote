@@ -16,9 +16,9 @@ class MpdGetFilteredAlbumsAndTitlesCommand(entity: LibraryEntity) :
     override fun doExecute(databaseHelper: MpdLibraryDatabaseHelper, entity: LibraryEntity): Array<LibraryEntity> {
 
         val playDataMap = HashMap<String, PlayData>()
-        if (entity.getArtist() != null) {
+        if (entity.artist != null) {
             val today = LocalDate.now()
-            val c = databaseHelper.selectAlbumPlayData(entity.getArtist())
+            val c = databaseHelper.selectAlbumPlayData(entity.artist)
             try {
                 if (c.moveToFirst()) {
                     do {
@@ -47,9 +47,9 @@ class MpdGetFilteredAlbumsAndTitlesCommand(entity: LibraryEntity) :
                     val metaCompilation = c.getInt(3) > 1
                     val metaCount = c.getInt(4)
                     val metaLength = c.getInt(5)
-                    val b = entityBuilder.clear().setTag(Tag.ALBUM).setGenre(entity.getGenre()).setArtist(entity.getArtist()).setAlbumArtist(entity.getAlbumArtist()).setComposer(entity.getComposer())
-                        .setAlbum(album).setUriEntity(entity.getUriEntity()).setMetaAlbum(metaAlbum).setMetaArtist(artist).setLookupArtist(artist).setLookupAlbum(album).setMetaCompilation(metaCompilation).setMetaCount(metaCount)
-                        .setMetaLength(metaLength).setUriFilter(entity.getUriFilter())
+                    val b = entityBuilder.clear().setTag(Tag.ALBUM).setGenre(entity.genre).setArtist(entity.artist).setAlbumArtist(entity.albumArtist).setComposer(entity.composer)
+                        .setAlbum(album).setUriEntity(entity.uriEntity).setMetaAlbum(metaAlbum).setMetaArtist(artist).setLookupArtist(artist).setLookupAlbum(album).setMetaCompilation(metaCompilation).setMetaCount(metaCount)
+                        .setMetaLength(metaLength).setUriFilter(entity.uriFilter)
 
                     val playData = playDataMap.getOrDefault(album, PlayData(null, null))
                     b.setPlayedDaysAgo(playData.daysAgo)
@@ -71,8 +71,8 @@ class MpdGetFilteredAlbumsAndTitlesCommand(entity: LibraryEntity) :
                     val metaLength = c.getInt(2)
                     val metaYear = if (c.isNull(3)) null else c.getInt(3)
                     val metaGenre = c.getString(4)
-                    result.add(entityBuilder.clear().setTag(Tag.TITLE).setGenre(entity.getGenre()).setArtist(entity.getArtist()).setAlbumArtist(entity.getAlbumArtist()).setComposer(entity.getComposer())
-                        .setTitle(title).setAlbum(album).setUriEntity(entity.getUriEntity()).setMetaLength(metaLength).setMetaYear(metaYear).setMetaGenre(metaGenre).setUriFilter(entity.getUriFilter()).build())
+                    result.add(entityBuilder.clear().setTag(Tag.TITLE).setGenre(entity.genre).setArtist(entity.artist).setAlbumArtist(entity.albumArtist).setComposer(entity.composer)
+                        .setTitle(title).setAlbum(album).setUriEntity(entity.uriEntity).setMetaLength(metaLength).setMetaYear(metaYear).setMetaGenre(metaGenre).setUriFilter(entity.uriFilter).build())
                 } while (c.moveToNext())
             }
         } finally {

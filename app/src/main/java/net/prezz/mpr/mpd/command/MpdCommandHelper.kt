@@ -28,12 +28,12 @@ object MpdCommandHelper {
 
     fun createQuery(prefix: String, entity: LibraryEntity): List<String> {
 
-        if (entity.getUriEntity() != null) {
-            val uriEntity = entity.getUriEntity()!!
+        if (entity.uriEntity != null) {
+            val uriEntity = entity.uriEntity!!
             return listOf(createQuery(prefix, uriEntity.getFullUriPath(false), entity))
         }
 
-        val uriFilter = entity.getUriFilter()
+        val uriFilter = entity.uriFilter
         if (uriFilter != null && uriFilter.size > 0) {
 
             val result = ArrayList<String>()
@@ -61,39 +61,39 @@ object MpdCommandHelper {
             stringBuilder.append("\"")
         }
 
-        if (entity.getArtist() != null) {
+        if (entity.artist != null) {
             stringBuilder.append(" Artist \"")
-            stringBuilder.append(escape(entity.getArtist()!!))
+            stringBuilder.append(escape(entity.artist!!))
             stringBuilder.append("\"")
         }
 
-        if (entity.getAlbumArtist() != null) {
+        if (entity.albumArtist != null) {
             stringBuilder.append(" AlbumArtist \"")
-            stringBuilder.append(escape(entity.getAlbumArtist()!!))
+            stringBuilder.append(escape(entity.albumArtist!!))
             stringBuilder.append("\"")
         }
 
-        if (entity.getComposer() != null) {
+        if (entity.composer != null) {
             stringBuilder.append(" Composer \"")
-            stringBuilder.append(escape(entity.getComposer()!!))
+            stringBuilder.append(escape(entity.composer!!))
             stringBuilder.append("\"")
         }
 
-        if (entity.getAlbum() != null) {
+        if (entity.album != null) {
             stringBuilder.append(" Album \"")
-            stringBuilder.append(escape(entity.getAlbum()!!))
+            stringBuilder.append(escape(entity.album!!))
             stringBuilder.append("\"")
         }
 
-        if (entity.getGenre() != null) {
+        if (entity.genre != null) {
             stringBuilder.append(" Genre \"")
-            stringBuilder.append(escape(entity.getGenre()!!))
+            stringBuilder.append(escape(entity.genre!!))
             stringBuilder.append("\"")
         }
 
-        if (entity.getTitle() != null) {
+        if (entity.title != null) {
             stringBuilder.append(" Title \"")
-            stringBuilder.append(escape(entity.getTitle()!!))
+            stringBuilder.append(escape(entity.title!!))
             stringBuilder.append("\"")
         }
 

@@ -144,17 +144,17 @@ class PlaybackService : Service() {
         val titleText: String
         val entity = playlistEntity
         if (entity != null) {
-            val artist = entity.getArtist()
-            artistText = artist ?: (entity.getName() ?: "")
+            val artist = entity.artist
+            artistText = artist ?: (entity.name ?: "")
 
-            val track = entity.getTrack()
-            val title = entity.getTitle()
+            val track = entity.track
+            val title = entity.title
             titleText = if (track != null && title != null) {
                 "$track - $title"
             } else if (title != null) {
                 title
             } else {
-                entity.getUriEntity().getUriFilname()
+                entity.uriEntity.getUriFilname()
             }
         } else {
             artistText = ""
@@ -261,7 +261,7 @@ class PlaybackService : Service() {
             } else if (response == null && playlistEntity != null) {
                 true
             } else if (response != null && playlistEntity != null) {
-                response.getArtist() != playlistEntity!!.getArtist() || response.getAlbum() != playlistEntity!!.getAlbum()
+                response.artist != playlistEntity!!.artist || response.album != playlistEntity!!.album
             } else {
                 false
             }
@@ -276,7 +276,7 @@ class PlaybackService : Service() {
 
             if (updateCover && response != null) {
                 updateCoverHandle.cancelTask()
-                updateCoverHandle = ExternalInformationService.getCover(response.getArtist(), response.getAlbum(), coverSize, CoverReceiver { bitmap ->
+                updateCoverHandle = ExternalInformationService.getCover(response.artist, response.album, coverSize, CoverReceiver { bitmap ->
                     cover = bitmap
                     updateNotification(isForegroundService)
                 })

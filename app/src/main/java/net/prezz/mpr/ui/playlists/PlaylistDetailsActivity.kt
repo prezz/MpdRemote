@@ -121,29 +121,29 @@ class PlaylistDetailsActivity : AppCompatActivity() {
                 when (which) {
                     0 -> {
                         val displayText = getString(R.string.playlist_details_added_to_playlist_toast, adapterEntity.getText())
-                        commandList.add(AddUriToPlaylistCommand(playlistEntity.getUriEntity()))
+                        commandList.add(AddUriToPlaylistCommand(playlistEntity.uriEntity))
                         commandList.add(UpdatePrioritiesCommand())
                         sendControlCommands(displayText, commandList)
                     }
                     1 -> {
                         val displayText = getString(R.string.playlist_details_added_to_playlist_toast, adapterEntity.getText())
-                        commandList.add(PrioritizeUriCommand(playlistEntity.getUriEntity()))
+                        commandList.add(PrioritizeUriCommand(playlistEntity.uriEntity))
                         sendControlCommands(displayText, commandList)
                     }
                     2 -> {
                         val displayText = getString(R.string.playlist_details_added_to_playlist_toast, adapterEntity.getText())
                         commandList.add(ClearPlaylistCommand())
-                        commandList.add(AddUriToPlaylistCommand(playlistEntity.getUriEntity()))
+                        commandList.add(AddUriToPlaylistCommand(playlistEntity.uriEntity))
                         sendControlCommands(displayText, commandList)
                     }
                     3 -> {
-                        val album = adapterEntity.getEntity().getAlbum()
+                        val album = adapterEntity.getEntity().album
                         val displayText = getString(R.string.playlist_details_added_to_playlist_toast, album ?: "")
                         commandList.add(ClearPlaylistCommand())
                         for (i in entities.indices) {
                             val entity = entities[i].getEntity()
-                            if (album == entity.getAlbum()) {
-                                commandList.add(AddUriToPlaylistCommand(entity.getUriEntity()))
+                            if (album == entity.album) {
+                                commandList.add(AddUriToPlaylistCommand(entity.uriEntity))
                             }
                         }
                         sendControlCommands(displayText, commandList)
@@ -289,7 +289,7 @@ class PlaylistDetailsActivity : AppCompatActivity() {
         val uriSet = HashSet<String>()
         for (i in entities.indices) {
             val entity = entities[i].getEntity()
-            val uri = entity.getUriEntity().getFullUriPath(false)
+            val uri = entity.uriEntity.getFullUriPath(false)
             if (uriSet.contains(uri)) {
                 toDelete.add(i)
             } else {
@@ -356,7 +356,7 @@ class PlaylistDetailsActivity : AppCompatActivity() {
 
         adapterEntities?.let { entities ->
             for (i in entities.indices) {
-                val time = entities[i].getEntity().getTime()
+                val time = entities[i].getEntity().time
                 if (time != null) {
                     totalTime += time
                 }
@@ -390,11 +390,11 @@ class PlaylistDetailsActivity : AppCompatActivity() {
         val entities = adapterEntities ?: return
         val toDelete = ArrayList<Int>()
 
-        val album = entities[which].getEntity().getAlbum()
+        val album = entities[which].getEntity().album
 
         for (i in entities.indices) {
             val entity = entities[i].getEntity()
-            if (album == entity.getAlbum()) {
+            if (album == entity.album) {
                 toDelete.add(i)
             }
         }

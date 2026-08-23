@@ -375,7 +375,7 @@ class PlayerActivity : AppCompatActivity(), ActivityResultCallback<ActivityResul
         var totalTime = 0
 
         for (entity in playlistEntities) {
-            val time = entity.getTime()
+            val time = entity.time
             if (time != null) {
                 totalTime += time
             }

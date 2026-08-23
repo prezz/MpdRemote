@@ -8,22 +8,22 @@ class FilteredTrackTitleAdapterEntity(entity: LibraryEntity) : LibraryAdapterEnt
     override fun getSectionIndexText(): String {
         val sb = StringBuilder()
 
-        val metaDisc = getEntity().getMetaDisc()
+        val metaDisc = getEntity().metaDisc
         if (metaDisc != null) {
             sb.append(metaDisc)
         }
 
-        val metaTrack = getEntity().getMetaTrack()
+        val metaTrack = getEntity().metaTrack
         if (metaTrack != null) {
             sb.append(metaTrack)
         }
 
-        val artist = getEntity().getMetaArtist()
+        val artist = getEntity().metaArtist
         if (artist != null) {
             sb.append(artist)
         }
 
-        val title = getEntity().getTitle()
+        val title = getEntity().title
         if (title != null) {
             sb.append(title)
         }
@@ -40,24 +40,24 @@ class FilteredTrackTitleAdapterEntity(entity: LibraryEntity) : LibraryAdapterEnt
 //            sb.append(String.format("(%d) ", metaDisc));
 //        }
 
-        val metaTrack = getEntity().getMetaTrack()
+        val metaTrack = getEntity().metaTrack
         if (metaTrack != null) {
             sb.append(String.format("%02d - ", metaTrack))
         }
 
-        sb.append(getEntity().getTitle())
+        sb.append(getEntity().title)
         return sb.toString()
     }
 
     @SuppressLint("DefaultLocale")
     override fun getSubText(): String {
-        val artist = getEntity().getMetaArtist()
+        val artist = getEntity().metaArtist
         return artist ?: ""
     }
 
     @SuppressLint("DefaultLocale")
     override fun getTime(): String {
-        val metaLength = getEntity().getMetaLength()
+        val metaLength = getEntity().metaLength
         return if (metaLength != null) String.format("%d:%02d", metaLength.toInt() / 60, metaLength.toInt() % 60) else ""
     }
 

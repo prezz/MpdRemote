@@ -276,7 +276,7 @@ class MpdLibraryDatabaseHelper(context: Context, databaseName: String) :
             return stringBuilder.toString()
         }
 
-        if (entity.getArtist() != null) {
+        if (entity.artist != null) {
             if (stringBuilder.length == 0) {
                 stringBuilder.append("WHERE")
             } else {
@@ -284,11 +284,11 @@ class MpdLibraryDatabaseHelper(context: Context, databaseName: String) :
             }
 
             stringBuilder.append(" artist='")
-            stringBuilder.append(Utils.fixDatabaseQuery(entity.getArtist()))
+            stringBuilder.append(Utils.fixDatabaseQuery(entity.artist))
             stringBuilder.append("'")
         }
 
-        if (entity.getAlbumArtist() != null) {
+        if (entity.albumArtist != null) {
             if (stringBuilder.length == 0) {
                 stringBuilder.append("WHERE")
             } else {
@@ -296,11 +296,11 @@ class MpdLibraryDatabaseHelper(context: Context, databaseName: String) :
             }
 
             stringBuilder.append(" album_artist='")
-            stringBuilder.append(Utils.fixDatabaseQuery(entity.getAlbumArtist()))
+            stringBuilder.append(Utils.fixDatabaseQuery(entity.albumArtist))
             stringBuilder.append("'")
         }
 
-        if (entity.getComposer() != null) {
+        if (entity.composer != null) {
             if (stringBuilder.length == 0) {
                 stringBuilder.append("WHERE")
             } else {
@@ -308,11 +308,11 @@ class MpdLibraryDatabaseHelper(context: Context, databaseName: String) :
             }
 
             stringBuilder.append(" composer='")
-            stringBuilder.append(Utils.fixDatabaseQuery(entity.getComposer()))
+            stringBuilder.append(Utils.fixDatabaseQuery(entity.composer))
             stringBuilder.append("'")
         }
 
-        if (entity.getAlbum() != null) {
+        if (entity.album != null) {
             if (stringBuilder.length == 0) {
                 stringBuilder.append("WHERE")
             } else {
@@ -320,11 +320,11 @@ class MpdLibraryDatabaseHelper(context: Context, databaseName: String) :
             }
 
             stringBuilder.append(" album='")
-            stringBuilder.append(Utils.fixDatabaseQuery(entity.getAlbum()))
+            stringBuilder.append(Utils.fixDatabaseQuery(entity.album))
             stringBuilder.append("'")
         }
 
-        if (entity.getGenre() != null) {
+        if (entity.genre != null) {
             if (stringBuilder.length == 0) {
                 stringBuilder.append("WHERE")
             } else {
@@ -332,11 +332,11 @@ class MpdLibraryDatabaseHelper(context: Context, databaseName: String) :
             }
 
             stringBuilder.append(" genre='")
-            stringBuilder.append(Utils.fixDatabaseQuery(entity.getGenre()))
+            stringBuilder.append(Utils.fixDatabaseQuery(entity.genre))
             stringBuilder.append("'")
         }
 
-        if (entity.getTitle() != null) {
+        if (entity.title != null) {
             if (stringBuilder.length == 0) {
                 stringBuilder.append("WHERE")
             } else {
@@ -344,22 +344,22 @@ class MpdLibraryDatabaseHelper(context: Context, databaseName: String) :
             }
 
             stringBuilder.append(" title='")
-            stringBuilder.append(Utils.fixDatabaseQuery(entity.getTitle()))
+            stringBuilder.append(Utils.fixDatabaseQuery(entity.title))
             stringBuilder.append("'")
         }
 
-        if (entity.getUriEntity() != null) {
+        if (entity.uriEntity != null) {
             if (stringBuilder.length == 0) {
                 stringBuilder.append("WHERE")
             } else {
                 stringBuilder.append(" AND")
             }
 
-            val uriEntity: UriEntity = entity.getUriEntity()!!
+            val uriEntity: UriEntity = entity.uriEntity!!
             stringBuilder.append(String.format(" uri LIKE '%s%%'", Utils.fixDatabaseQuery(uriEntity.getFullUriPath(true))))
         }
 
-        return buildFilter(stringBuilder.toString(), entity.getUriFilter())
+        return buildFilter(stringBuilder.toString(), entity.uriFilter)
     }
 
     private fun buildFilter(prefix: String?, uriFilter: SortedSet<String>?): String {

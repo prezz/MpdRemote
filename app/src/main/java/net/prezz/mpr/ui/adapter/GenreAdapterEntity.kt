@@ -7,13 +7,13 @@ import net.prezz.mpr.ui.ApplicationActivator
 class GenreAdapterEntity(entity: LibraryEntity) : LibraryAdapterEntity(entity) {
 
     override fun getText(): String {
-        return getEntity().getGenre()!!
+        return getEntity().genre!!
     }
 
     override fun getSubText(): String {
         val sb = StringBuilder()
 
-        val metaCount = getEntity().getMetaCount()
+        val metaCount = getEntity().metaCount
         if (metaCount != null) {
             sb.append(metaCount)
             sb.append(" ")

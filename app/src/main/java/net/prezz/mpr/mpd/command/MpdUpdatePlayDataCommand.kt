@@ -12,7 +12,7 @@ class MpdUpdatePlayDataCommand(param: List<PlaylistEntity>) :
     override fun doExecute(databaseHelper: MpdLibraryDatabaseHelper, param: List<PlaylistEntity>): Boolean {
 
         for (entity in param) {
-            if (entity.getArtist() == null || entity.getAlbum() == null || entity.getTitle() == null) {
+            if (entity.artist == null || entity.album == null || entity.title == null) {
                 return false
             }
         }
@@ -23,9 +23,9 @@ class MpdUpdatePlayDataCommand(param: List<PlaylistEntity>) :
         databaseHelper.beginTransaction()
         try {
             for (entity in param) {
-                val artist = entity.getArtist()
-                val album = entity.getAlbum()
-                val title = entity.getTitle()
+                val artist = entity.artist
+                val album = entity.album
+                val title = entity.title
 
                 val c = databaseHelper.getPlayData(artist, album, title)
                 if (c.moveToFirst()) {

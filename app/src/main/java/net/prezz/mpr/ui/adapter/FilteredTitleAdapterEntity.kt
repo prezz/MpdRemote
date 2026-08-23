@@ -7,19 +7,19 @@ class FilteredTitleAdapterEntity(entity: LibraryEntity) : LibraryAdapterEntity(e
 
     @SuppressLint("DefaultLocale")
     override fun getText(): String {
-        return getEntity().getTitle() ?: ""
+        return getEntity().title ?: ""
     }
 
     @SuppressLint("DefaultLocale")
     override fun getSubText(): String {
         val sb = StringBuilder()
 
-        val album = getEntity().getAlbum()
+        val album = getEntity().album
         if (album != null && !album.isEmpty()) {
             sb.append(album)
         }
 
-        val year = getEntity().getMetaYear()
+        val year = getEntity().metaYear
         if (year != null) {
             if (sb.length > 0) {
                 sb.append(", ")
@@ -27,7 +27,7 @@ class FilteredTitleAdapterEntity(entity: LibraryEntity) : LibraryAdapterEntity(e
             sb.append(year)
         }
 
-        val genre = getEntity().getMetaGenre()
+        val genre = getEntity().metaGenre
         if (genre != null) {
             if (sb.length > 0) {
                 sb.append(", ")
@@ -40,7 +40,7 @@ class FilteredTitleAdapterEntity(entity: LibraryEntity) : LibraryAdapterEntity(e
 
     @SuppressLint("DefaultLocale")
     override fun getTime(): String {
-        val metaLength = getEntity().getMetaLength()
+        val metaLength = getEntity().metaLength
         return if (metaLength != null) String.format("%d:%02d", metaLength.toInt() / 60, metaLength.toInt() % 60) else ""
     }
 
