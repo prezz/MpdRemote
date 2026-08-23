@@ -78,15 +78,6 @@ class PlaylistEntity private constructor(
     // KOTLIN-REVIEW: Hand-rolled Java Builder. Idiomatic Kotlin would drop this entirely in favour of
     // a data class with default constructor args + named-argument call sites (and move build()'s
     // UriEntity wrapping into an init block / factory).
-    // TWO behaviour-sensitive caveats before converting:
-    //   1. clear() below is buggy: it resets every field EXCEPT `name`, so a `name` set on one entity
-    //      leaks into the next. A single builder instance is reused across rows in the MpdGetPlaylist*
-    //      commands (builder.clear() per "file:" line, builder.build() per entry), so state persists
-    //      between iterations by design - a naive rewrite to per-row construction must preserve/repair
-    //      exactly which fields survive a clear().
-    //   2. Because of that reuse, replacing the builder with immutable named-arg construction changes
-    //      when/how fields are reset; verify each MpdGetPlaylist*Command loop still produces identical
-    //      entities.
     class Builder {
         private var id: Int? = null
         private var position: Int? = null
@@ -110,10 +101,8 @@ class PlaylistEntity private constructor(
             track = null
             title = null
             time = null
+            name = null
             uri = null
-            // KOTLIN-REVIEW: BUG - `name` is not reset here (unlike every other field), so it leaks
-            // from one built entity to the next when this builder is reused in a loop. If keeping the
-            // builder, add `name = null`; if converting to per-row construction, this is fixed for free.
             return this
         }
 
