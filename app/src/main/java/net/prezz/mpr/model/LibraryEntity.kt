@@ -8,7 +8,7 @@ import java.util.SortedSet
 // KOTLIN-REVIEW:
 // The Builder below should then become a data class with default (= null) args - but see the Builder
 // note: its setMeta* methods carry real truncation logic that must move into init/factory code.
-class LibraryEntity private constructor(
+data class LibraryEntity private constructor(
     val tag: Tag?,
     val artist: String?,
     val albumArtist: String?,
@@ -36,119 +36,6 @@ class LibraryEntity private constructor(
 
     //order is important as it impacts the priority used in sorting
     enum class Tag { ARTIST, ALBUM_ARTIST, COMPOSER, ALBUM, TITLE, GENRE }
-
-    override fun equals(other: Any?): Boolean {
-        if (this === other) {
-            return true
-        }
-
-        if (other is LibraryEntity) {
-
-            if (this.tag != other.tag) {
-                return false
-            }
-            if (this.artist != other.artist) {
-                return false
-            }
-            if (this.albumArtist != other.albumArtist) {
-                return false
-            }
-            if (this.composer != other.composer) {
-                return false
-            }
-            if (this.album != other.album) {
-                return false
-            }
-            if (this.title != other.title) {
-                return false
-            }
-            if (this.genre != other.genre) {
-                return false
-            }
-            if (this.uriEntity != other.uriEntity) {
-                return false
-            }
-            if (this.metaDisc != other.metaDisc) {
-                return false
-            }
-            if (this.metaTrack != other.metaTrack) {
-                return false
-            }
-            if (this.metaArtist != other.metaArtist) {
-                return false
-            }
-            if (this.metaAlbumArtist != other.metaAlbumArtist) {
-                return false
-            }
-            if (this.metaAlbum != other.metaAlbum) {
-                return false
-            }
-            if (this.metaGenre != other.metaGenre) {
-                return false
-            }
-            if (this.metaCount != other.metaCount) {
-                return false
-            }
-            if (this.metaYear != other.metaYear) {
-                return false
-            }
-            if (this.metaLength != other.metaLength) {
-                return false
-            }
-            if (this.metaCompilation != other.metaCompilation) {
-                return false
-            }
-            if (this.lookupArtist != other.lookupArtist) {
-                return false
-            }
-            if (this.lookupAlbum != other.lookupAlbum) {
-                return false
-            }
-            if (this.uriFilter != other.uriFilter) {
-                return false
-            }
-            if (this.playedDaysAgo != other.playedDaysAgo) {
-                return false
-            }
-            if (this.playedCount != other.playedCount) {
-                return false
-            }
-
-            return true
-        }
-
-        return false
-    }
-
-    override fun hashCode(): Int {
-        var hash = 0
-
-        hash = 31 * hash + (tag?.hashCode() ?: 0)
-        hash = 31 * hash + (artist?.hashCode() ?: 0)
-        hash = 31 * hash + (albumArtist?.hashCode() ?: 0)
-        hash = 31 * hash + (composer?.hashCode() ?: 0)
-        hash = 31 * hash + (album?.hashCode() ?: 0)
-        hash = 31 * hash + (title?.hashCode() ?: 0)
-        hash = 31 * hash + (genre?.hashCode() ?: 0)
-        hash = 31 * hash + (uriEntity?.hashCode() ?: 0)
-        hash = 31 * hash + (metaDisc?.hashCode() ?: 0)
-        hash = 31 * hash + (metaTrack?.hashCode() ?: 0)
-        hash = 31 * hash + (metaArtist?.hashCode() ?: 0)
-        hash = 31 * hash + (metaAlbumArtist?.hashCode() ?: 0)
-        hash = 31 * hash + (metaAlbum?.hashCode() ?: 0)
-        hash = 31 * hash + (metaGenre?.hashCode() ?: 0)
-        hash = 31 * hash + (metaCount?.hashCode() ?: 0)
-        hash = 31 * hash + (metaYear?.hashCode() ?: 0)
-        hash = 31 * hash + (metaLength?.hashCode() ?: 0)
-        hash = 31 * hash + (metaCompilation?.hashCode() ?: 0)
-        hash = 31 * hash + (lookupArtist?.hashCode() ?: 0)
-        hash = 31 * hash + (lookupAlbum?.hashCode() ?: 0)
-        hash = 31 * hash + (uriFilter?.hashCode() ?: 0)
-        hash = 31 * hash + (playedDaysAgo?.hashCode() ?: 0)
-        hash = 31 * hash + (playedCount?.hashCode() ?: 0)
-
-        return hash
-    }
 
     override fun toString(): String {
         return "$tag $artist, $album, $title, $genre, $metaDisc, $metaTrack"

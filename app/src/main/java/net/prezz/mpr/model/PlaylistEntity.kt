@@ -7,7 +7,7 @@ import net.prezz.mpr.model.UriEntity.UriType
 // KOTLIN-REVIEW:
 // The Builder below should then collapse into a data class with default (= null) constructor args;
 // see the notes on Builder.clear() and its loop reuse before doing so.
-class PlaylistEntity private constructor(
+data class PlaylistEntity private constructor(
     val id: Int?,
     val position: Int?,
     val priority: Int?,
@@ -18,8 +18,11 @@ class PlaylistEntity private constructor(
     val title: String?,
     val time: Int?,
     val name: String?,
-    val uriEntity: UriEntity
+    val uri: String?
 ) : Serializable {
+
+    val uriEntity: UriEntity
+        get() = UriEntity(UriType.FILE, UriEntity.FileType.PLAYLIST, "", uri ?: "")
 
     override fun toString(): String {
         return "$id, $position, $priority, $artist, $album, $disc $track $title $time $name $uriEntity"
@@ -112,8 +115,7 @@ class PlaylistEntity private constructor(
         }
 
         fun build(): PlaylistEntity {
-            val uriEntity = UriEntity(UriType.FILE, UriEntity.FileType.PLAYLIST, "", uri ?: "")
-            return PlaylistEntity(id, position, priority, artist, album, disc, track, title, time, name, uriEntity)
+            return PlaylistEntity(id, position, priority, artist, album, disc, track, title, time, name, uri)
         }
     }
 
